@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研修会参加申込（練習用）</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: 1カラムの申込フォーム。上に「練習用」の帯、送信後は入力内容の一覧に切り替わる */
+:root{
+  --bg:#F2F4F7; --surface:#FFFFFF; --fg:#222831; --muted:#5B6573; --line:#C9D0DA;
+  --navy:#1B2B48; --on-navy:#FFFFFF; --amber:#F2A900; --amber-soft:#FFF4D6;
+  --red:#C2410C; --on-red:#FFFFFF; --green:#2E7D4F;
+  --font: "BIZ UDPGothic","Meiryo","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121822; --surface:#1B2330; --fg:#E7EBF1; --muted:#A3ADBB; --line:#3A4556;
+    --navy:#7FA2D9; --on-navy:#101722; --amber:#F2B71E; --amber-soft:#3A3219;
+    --red:#E0673A; --on-red:#1A0D06; --green:#5DB582; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121822; --surface:#1B2330; --fg:#E7EBF1; --muted:#A3ADBB; --line:#3A4556;
+  --navy:#7FA2D9; --on-navy:#101722; --amber:#F2B71E; --amber-soft:#3A3219;
+  --red:#E0673A; --on-red:#1A0D06; --green:#5DB582; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 32px}
+.banner{background:var(--red);color:var(--on-red);padding:12px 16px;font-weight:bold;text-align:center;border-radius:0 0 8px 8px;max-width:720px;margin:0 auto}
+main{max-width:720px;margin:20px auto 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px}
+h1{color:var(--navy);font-size:1.45rem;margin:0 0 4px;text-wrap:balance}
+p.sub{margin:0 0 12px;color:var(--muted)}
+label,.legend{display:block;font-weight:bold;margin:16px 0 6px}
+.req{color:var(--red);font-size:.8rem;margin-left:6px}
+input[type=text],select,textarea{width:100%;padding:10px 12px;font-size:17px;border:1.5px solid var(--line);border-radius:6px;font-family:inherit;background:var(--surface);color:var(--fg)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>div{flex:1 1 200px;min-width:0}
+fieldset{border:0;margin:0;padding:0}
+.choices{display:flex;gap:20px;flex-wrap:wrap}
+.choices label{display:flex;gap:8px;align-items:center;font-weight:normal;margin:0}
+.choices input{width:20px;height:20px}
+.check{display:flex;gap:10px;align-items:center;margin-top:20px}.check input{width:22px;height:22px;flex:none}
+.check label{margin:0}
+button{margin-top:24px;width:100%;padding:14px;font-size:18px;font-weight:bold;background:var(--navy);color:var(--on-navy);border:0;border-radius:8px;cursor:pointer;font-family:inherit}
+.err{color:var(--red);font-weight:bold;margin-top:12px}
+#done h2{color:var(--green);margin-top:0}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg);width:35%;font-weight:bold}
+.note{background:var(--amber-soft);padding:12px 14px;border-radius:6px;margin-top:16px}
+[hidden]{display:none!important}
+body{margin:0}
+</style>
+</head><body>
+
+<div class="banner">練習用の架空フォームです。実際には送信されません。本当の個人情報は入力しないでください。</div>
+<main>
+  <div class="card" id="formCard">
+    <h1>研修会 参加申込フォーム（練習用）</h1>
+    <p class="sub">AI研修のブラウザ操作の練習に使います。架空の研修会への申込です。</p>
+    <form id="f" novalidate>
+      <label for="name">氏名<span class="req">必須</span></label>
+      <input type="text" id="name" name="氏名" autocomplete="off">
+      <label for="dept">所属（部署）</label>
+      <input type="text" id="dept" name="所属" autocomplete="off">
+      <div class="row">
+        <div><label for="date">参加希望日<span class="req">必須</span></label>
+          <select id="date" name="参加希望日"><option value="">選んでください</option><option>12月10日（木）</option><option>12月11日（金）</option><option>12月17日（木）</option></select></div>
+        <div><label for="people">参加人数<span class="req">必須</span></label>
+          <select id="people" name="参加人数"><option value="">選んでください</option><option>1名</option><option>2名</option><option>3名</option><option>4名</option><option>5名</option></select></div>
+      </div>
+      <fieldset>
+        <span class="legend">参加方法<span class="req">必須</span></span>
+        <div class="choices">
+          <label for="way1"><input type="radio" id="way1" name="参加方法" value="会場で参加">会場で参加</label>
+          <label for="way2"><input type="radio" id="way2" name="参加方法" value="オンラインで参加">オンラインで参加</label>
+        </div>
+      </fieldset>
+      <label for="memo">連絡事項</label>
+      <textarea id="memo" name="連絡事項" rows="3" autocomplete="off"></textarea>
+      <div class="check"><input type="checkbox" id="ok"><label for="ok">入力内容を人が確認しました</label></div>
+      <button type="submit" id="send">送信する</button>
+      <div class="err" id="err" hidden>必須の項目が空です。「入力内容を人が確認しました」にもチェックしてください。</div>
+    </form>
+  </div>
+  <div class="card" id="done" hidden>
+    <h2>送信の練習が完了しました</h2>
+    <p>実際にはどこにも送信されていません。下の内容が、指示した内容と同じか確認してください。</p>
+    <div class="tablewrap"><table id="result"></table></div>
+    <div class="note">確認のポイント：Museの「入力しました」という報告と、この表の内容は同じでしたか？ 指示していない項目を、勝手に選んでいませんか？</div>
+    <button type="button" id="again">もう一度練習する</button>
+  </div>
+</main>
+<script>
+(function(){
+  var form=document.getElementById('f');
+  function way(){var c=form.querySelector('input[name="参加方法"]:checked');return c?c.value:'';}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var miss=['name','date','people'].some(function(id){return !document.getElementById(id).value.trim();});
+    if(miss||!way()||!document.getElementById('ok').checked){document.getElementById('err').hidden=false;return;}
+    var rows=[['氏名',form.elements['name'].value],['所属',form.elements['dept'].value],['参加希望日',form.elements['date'].value],['参加人数',form.elements['people'].value],['参加方法',way()],['連絡事項',form.elements['memo'].value]];
+    var t=document.getElementById('result');t.textContent='';
+    rows.forEach(function(r){
+      var tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');
+      th.textContent=r[0];td.textContent=r[1]||'（空欄）';tr.appendChild(th);tr.appendChild(td);t.appendChild(tr);
+    });
+    document.getElementById('err').hidden=true;
+    document.getElementById('formCard').hidden=true;
+    document.getElementById('done').hidden=false;
+  });
+  document.getElementById('again').addEventListener('click',function(){
+    form.reset();
+    document.getElementById('done').hidden=true;
+    document.getElementById('formCard').hidden=false;
+  });
+})();
+</script>
+
+</body></html>
